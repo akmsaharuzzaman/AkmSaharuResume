@@ -118,18 +118,47 @@ h1 em, h2 span, .section-heading span { color: var(--accent); font-style: normal
   transform: perspective(500px) rotateX(58deg) rotateZ(-18deg);
   box-shadow: 0 0 80px rgba(183,255,60,.05);
 }
+
+.profile-photo {
+  position: absolute;
+  z-index: 2;
+  width: 245px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: #111;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  transform: rotate(4deg);
+}
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: saturate(.92) contrast(1.03);
+}
+.profile-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(8,9,11,.45));
+  pointer-events: none;
+}
+
 .orb { position: absolute; border-radius: 50%; filter: blur(1px); }
 .orb-one { width: 100px; height: 100px; background: var(--accent); opacity: .13; top: 60px; right: 40px; filter: blur(30px); }
 .orb-two { width: 70px; height: 70px; background: #6d5cff; opacity: .12; bottom: 50px; left: 45px; filter: blur(25px); }
 .code-card {
   position: absolute;
-  width: 340px;
+  width: 300px;
   padding: 20px;
   background: rgba(16,18,22,.88);
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: 0 30px 80px rgba(0,0,0,.45);
-  transform: rotate(-5deg);
+  transform: rotate(-5deg) translate(55px, 95px);
   backdrop-filter: blur(12px);
 }
 .dots { display: flex; gap: 5px; margin-bottom: 17px; }
@@ -244,6 +273,7 @@ footer {
   .hero { grid-template-columns: 1fr; padding-top: 70px; }
   .hero-art { height: 360px; margin-top: 10px; }
   .grid-circle { width: 290px; height: 290px; }
+.profile-photo { width: 205px; height: 250px; }
   .code-card { width: 300px; }
   .about-grid, .education-grid { grid-template-columns: 1fr; gap: 40px; }
   .timeline:before { left: 5px; }
